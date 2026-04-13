@@ -1,0 +1,58 @@
+﻿@model List<Doctor>
+
+<body style="background: url('/images/cover2.jpg') no-repeat center center fixed; background-size: cover;">
+
+    <h2 class="text-center mb-4">Our Doctors</h2>
+
+    <div class="row">
+
+        @foreach (var doc in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card text-center shadow-lg border-0">
+
+                    <img src="~/images/@doc.ImageUrl"
+                         style="height:250px; object-fit:cover;" />
+
+                    <div class="card-body">
+                        <h5 style="color:#000; font-weight:700;">@doc.Name</h5>
+                        <p style="color:#555;">@doc.Specialization</p>
+
+                        <a class="btn btn-dark"
+                               asp-controller="Appointments"
+                               asp-action="Create"
+                               asp-route-doctorId="@doc.Id">
+                            Book Now
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+    </div>
+    <div class="text-center mt-4">
+
+        @if (ViewBag.CurrentPage > 1)
+        {
+            <a class="btn btn-light me-2"
+                   href="?page=@(ViewBag.CurrentPage - 1)">
+                Previous
+            </a>
+        }
+
+        <span class="btn btn-primary">
+            Page @ViewBag.CurrentPage of @ViewBag.TotalPages
+        </span>
+
+        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+        {
+            <a class="btn btn-light ms-2"
+                   href="?page=@(ViewBag.CurrentPage + 1)">
+                Next
+            </a>
+        }
+
+    </div>
+
+</body>
